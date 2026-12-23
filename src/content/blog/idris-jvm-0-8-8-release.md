@@ -9,15 +9,18 @@ categories: [Programming]
 Happy to announce the [Idris JVM 0.8.8 release](https://github.com/mmhelloworld/idris-jvm/releases/tag/v0.8.8)!
 
 [Idris JVM](https://github.com/mmhelloworld/idris-jvm) is the JVM backend for Idris 2. The compiler itself runs on the
-JVM and compiles Idris to Java bytecode. Three things come together with this release:
+JVM and compiles Idris to Java bytecode. Four things come together with this release:
 
-* **Performance:** the goal was a JVM-hosted compiler that builds itself as fast as the Chez-hosted one. On GitHub's
-  runners it now takes about 0.93 of Chez's time on Java 21 and 0.87 on Java 26, and it can typecheck modules in
-  parallel.
+* **Performance:** the JVM-hosted compiler now builds itself as fast as the Chez-hosted compiler, and usually
+  slightly faster. On GitHub's runners it now takes about 0.93 of Chez's time on Java 21 and 0.87 on Java 26, and it
+  can typecheck modules in parallel.
 * **Generated FFI:** name Java classes in the package file and the compiler generates the Idris bindings at build
   time, so calling a Java library needs no hand-written `%foreign` declarations.
 * **Maven plugin:** `idris-maven-plugin` 0.1.0 is on Maven Central. A Maven project needs no Idris installation, and
   any Maven dependency can be used from Idris through the generated bindings.
+* **Spring Boot:** [idris-spring-boot](https://github.com/mmhelloworld/idris-spring-boot) is a library for writing
+  Spring Boot applications in plain Idris, with typed routes, refinement types checked at the boundary, and an OpenAPI
+  document derived from the routes.
 
 The release is merged with upstream Idris 2 up to commit
 [`7727b3047`](https://github.com/idris-lang/Idris2/commit/7727b3047a6fdb14df02b8076e0f264301204afd), so the language
