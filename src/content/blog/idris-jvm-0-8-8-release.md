@@ -15,9 +15,11 @@ JVM and compiles Idris to Java bytecode. Four things come together with this rel
   slightly faster. On GitHub's runners it now takes about 0.93 of Chez's time on Java 21 and 0.87 on Java 26, and it
   can typecheck modules in parallel.
 * **Generated FFI:** name Java classes in the package file and the compiler generates the Idris bindings at build
-  time, so calling a Java library needs no hand-written `%foreign` declarations.
-* **Maven plugin:** `idris-maven-plugin` 0.1.0 is on Maven Central. A Maven project needs no Idris installation, and
-  any Maven dependency can be used from Idris through the generated bindings.
+  time, so calling a Java library needs no hand-written `%foreign` declarations. See
+  [idris-jvm-ffi-example](https://github.com/mmhelloworld/idris-jvm-ffi-example) for a complete project.
+* **Maven plugin:** [idris-maven-plugin](https://github.com/mmhelloworld/idris-maven-plugin) 0.1.0 is on Maven
+  Central. A Maven project needs no Idris installation, and any Maven dependency can be used from Idris through the
+  generated bindings.
 * **Spring Boot:** [idris-spring-boot](https://github.com/mmhelloworld/idris-spring-boot) is a library for writing
   Spring Boot applications in plain Idris, with typed routes, refinement types checked at the boundary, and an OpenAPI
   document derived from the routes.
